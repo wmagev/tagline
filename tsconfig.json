@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    { "path": "./packages/tagline-core" },
+    { "path": "./packages/tagline-manifest" },
+    { "path": "./packages/tagline-relay" },
+    { "path": "./packages/tagline-runtime" },
+    { "path": "./packages/tagline-overlay" },
+    { "path": "./packages/tagline-transform" },
+    { "path": "./packages/tagline-react" },
+    { "path": "./packages/tagline-vue" },
+    { "path": "./packages/tagline-next" },
+    { "path": "./packages/tagline-nuxt" },
+    { "path": "./packages/tagline-test-fixtures" }
+  ]
+}

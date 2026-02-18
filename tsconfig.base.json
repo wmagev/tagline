@@ -1,0 +1,45 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "composite": true,
+    "declaration": true,
+    "declarationMap": true,
+    "importHelpers": true,
+    "isolatedModules": true,
+    "noEmitOnError": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "paths": {
+      "@tagline/core": ["packages/tagline-core/src/index.ts"],
+      "@tagline/core/*": ["packages/tagline-core/src/*"],
+      "@tagline/runtime": ["packages/tagline-runtime/src/index.ts"],
+      "@tagline/runtime/*": ["packages/tagline-runtime/src/*"],
+      "@tagline/react": ["packages/tagline-react/src/index.ts"],
+      "@tagline/react/*": ["packages/tagline-react/src/*"],
+      "@tagline/overlay": ["packages/tagline-overlay/src/index.ts"],
+      "@tagline/overlay/*": ["packages/tagline-overlay/src/*"],
+      "@tagline/relay": ["packages/tagline-relay/src/index.ts"],
+      "@tagline/relay/program": [
+        "packages/tagline-relay/src/program/index.ts"
+      ],
+      "@tagline/relay/*": ["packages/tagline-relay/src/*"],
+      "tagline": ["packages/tagline-cli/src/bin/tagline.ts"],
+      "@tagline/mcp": ["packages/tagline-mcp/src/bin/tagline-mcp.ts"],
+      "@tagline/transform": ["packages/tagline-transform/src/index.ts"],
+      "@tagline/transform/*": ["packages/tagline-transform/src/*"],
+      "@tagline/manifest": ["packages/tagline-manifest/src/index.ts"],
+      "@tagline/manifest/*": ["packages/tagline-manifest/src/*"],
+      "@tagline/vue": ["packages/tagline-vue/src/index.ts"],
+      "@tagline/vue/*": ["packages/tagline-vue/src/*"],
+      "@tagline/nuxt": ["packages/tagline-nuxt/src/index.ts"],
+      "@tagline/nuxt/*": ["packages/tagline-nuxt/src/*"],
+      "@tagline/next": ["packages/tagline-next/src/index.ts"],
+      "@tagline/next/*": ["packages/tagline-next/src/*"]
+    }
+  }
+}
