@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tagline": {
+      "command": "npx",
+      "args": ["-y", "@tagline/mcp"]
+    }
+  }
+}

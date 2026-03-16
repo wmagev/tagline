@@ -1,0 +1,16 @@
+{
+  "name": "tagline",
+  "version": "0.0.1",
+  "mcpServers": {
+    "tagline": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "tagline",
+        "mcp"
+      ],
+      "cwd": "${workspacePath}"
+    }
+  }
+}
