@@ -1,0 +1,22 @@
+{
+  "name": "@tagline/nuxt",
+  "version": "0.0.1-dev.167",
+  "type": "module",
+  "main": "src/index.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@tagline/relay": "workspace:*",
+    "@tagline/transform": "workspace:*",
+    "@tagline/runtime": "workspace:*",
+    "@tagline/vue": "workspace:*"
+  },
+  "devDependencies": {
+    "@nuxt/kit": "^4.0.0",
+    "@nuxt/schema": "^4.0.0"
+  },
+  "peerDependencies": {
+    "nuxt": ">=3.0.0"
+  }
+}

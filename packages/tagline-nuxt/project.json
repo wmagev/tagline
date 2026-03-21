@@ -1,0 +1,56 @@
+{
+  "name": "tagline-nuxt",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "packages/tagline-nuxt/src",
+  "tags": ["scope:adapter", "type:adapter-lib", "type:test"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{workspaceRoot}/dist/packages/tagline-nuxt"],
+      "options": {
+        "rootDir": "packages/tagline-nuxt/src",
+        "outputPath": "dist/packages/tagline-nuxt",
+        "main": "packages/tagline-nuxt/src/index.ts",
+        "tsConfig": "packages/tagline-nuxt/tsconfig.lib.json",
+        "generatePackageJson": true,
+        "generateExportsField": true,
+        "assets": [
+          "packages/tagline-nuxt/*.md",
+          {
+            "input": "packages/tagline-nuxt/src/runtime",
+            "glob": "**/*.ts",
+            "output": "runtime"
+          }
+        ]
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "eslintConfig": "eslint.config.mjs",
+        "lintFilePatterns": [
+          "packages/tagline-nuxt/**/*.ts",
+          "packages/tagline-nuxt/**/*.tsx"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/vitest:test",
+      "outputs": ["{projectRoot}/test-output"],
+      "options": {
+        "config": "packages/tagline-nuxt/vite.config.ts"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:noop"
+    },
+    "watch-deps": {
+      "executor": "nx:noop"
+    },
+    "build-deps": {
+      "executor": "nx:noop"
+    }
+  }
+}

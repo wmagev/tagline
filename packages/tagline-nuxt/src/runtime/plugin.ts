@@ -1,0 +1,28 @@
+/**
+ * Client-only Nuxt plugin that initializes RuntimeManager with VueAdapter
+ * and optionally starts the overlay if configured by the module.
+ *
+ * @module @tagline/nuxt/runtime/plugin
+ */
+import { defineNuxtPlugin } from '#imports';
+import { RuntimeManager } from '@tagline/runtime';
+import { createVueAdapter } from '@tagline/vue';
+
+export default defineNuxtPlugin(async () => {
+  RuntimeManager.getInstance().initialize({
+    adapter: createVueAdapter({}),
+  });
+
+  // Initialize overlay if options were injected by the module's head script
+  if (window.__TAGLINE_OVERLAY_OPTIONS__) {
+    try {
+      const { initOverlay } = await import('@tagline/overlay');
+      await initOverlay();
+    } catch (e) {
+      console.warn(
+        '[tagline/nuxt] Failed to init overlay:',
+        e instanceof Error ? e.message : String(e),
+      );
+    }
+  }
+});
