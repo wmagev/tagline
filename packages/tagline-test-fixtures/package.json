@@ -1,0 +1,11 @@
+{
+  "name": "@tagline/test-fixtures",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "generators": "./generator/generators.json",
+  "description": "Kitchen-sink test fixtures and integration tests for Tagline",
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}
