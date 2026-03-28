@@ -1,0 +1,15 @@
+{
+  "name": "tagline",
+  "owner": {
+    "name": "Patch Orbit",
+    "url": "https://www.patchorbit.com"
+  },
+  "plugins": [
+    {
+      "name": "tagline",
+      "description": "Tagline plugin for DOM annotation and resolution.",
+      "source": "./packages/tagline-relay/src/agent-plugins/claude-code",
+      "homepage": "https://github.com/patchorbit/tagline"
+    }
+  ]
+}
