@@ -1,0 +1,39 @@
+{
+  "name": "tagline-cli",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "packages/tagline-cli/src",
+  "tags": ["scope:infra", "type:lib"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{workspaceRoot}/dist/packages/tagline-cli"],
+      "options": {
+        "rootDir": "packages/tagline-cli/src",
+        "outputPath": "dist/packages/tagline-cli",
+        "main": "packages/tagline-cli/src/bin/tagline.ts",
+        "tsConfig": "packages/tagline-cli/tsconfig.lib.json",
+        "generatePackageJson": true,
+        "generateExportsField": true,
+        "assets": ["packages/tagline-cli/*.md"]
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "eslintConfig": "eslint.config.mjs",
+        "lintFilePatterns": ["packages/tagline-cli/**/*.ts"]
+      }
+    },
+    "typecheck": {
+      "executor": "nx:noop"
+    },
+    "watch-deps": {
+      "executor": "nx:noop"
+    },
+    "build-deps": {
+      "executor": "nx:noop"
+    }
+  }
+}
