@@ -1,0 +1,39 @@
+{
+  "name": "tagline-mcp",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "packages/tagline-mcp/src",
+  "tags": ["scope:infra", "type:lib"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{workspaceRoot}/dist/packages/tagline-mcp"],
+      "options": {
+        "rootDir": "packages/tagline-mcp/src",
+        "outputPath": "dist/packages/tagline-mcp",
+        "main": "packages/tagline-mcp/src/bin/tagline-mcp.ts",
+        "tsConfig": "packages/tagline-mcp/tsconfig.lib.json",
+        "generatePackageJson": true,
+        "generateExportsField": true,
+        "assets": ["packages/tagline-mcp/*.md"]
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "eslintConfig": "eslint.config.mjs",
+        "lintFilePatterns": ["packages/tagline-mcp/**/*.ts"]
+      }
+    },
+    "typecheck": {
+      "executor": "nx:noop"
+    },
+    "watch-deps": {
+      "executor": "nx:noop"
+    },
+    "build-deps": {
+      "executor": "nx:noop"
+    }
+  }
+}

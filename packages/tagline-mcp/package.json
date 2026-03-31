@@ -1,0 +1,16 @@
+{
+  "name": "@tagline/mcp",
+  "version": "0.0.1-dev.167",
+  "description": "MCP server for Tagline — connects editors and agents to runtime context",
+  "type": "module",
+  "main": "src/bin/tagline-mcp.ts",
+  "distBin": {
+    "tagline-mcp": "./bin/tagline-mcp.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@tagline/relay": "workspace:*"
+  }
+}
