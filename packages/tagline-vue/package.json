@@ -1,6 +1,7 @@
 {
   "name": "@tagline/vue",
   "version": "0.1.0",
+  "description": "Vue adapter for Tagline",
   "type": "module",
   "main": "src/index.ts",
   "publishConfig": {
@@ -34,5 +35,8 @@
     "webpack": {
       "optional": true
     }
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

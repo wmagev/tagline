@@ -12,5 +12,8 @@
   },
   "dependencies": {
     "@tagline/relay": "workspace:*"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

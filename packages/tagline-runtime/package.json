@@ -1,6 +1,7 @@
 {
   "name": "@tagline/runtime",
   "version": "0.1.0",
+  "description": "Browser-side runtime context capture for Tagline",
   "type": "module",
   "main": "src/index.ts",
   "publishConfig": {
@@ -11,5 +12,8 @@
   },
   "devDependencies": {
     "happy-dom": "^12.0.0"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
