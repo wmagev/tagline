@@ -4,12 +4,6 @@
  */
 
 /**
- * Tagline system version.
- * Should match package.json version.
- */
-export const TAGLINE_VERSION = '0.0.1';
-
-/**
  * Base API paths
  */
 export const API_PATHS = {
