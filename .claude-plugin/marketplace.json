@@ -2,12 +2,12 @@
   "name": "tagline",
   "owner": {
     "name": "Patch Orbit",
-    "url": "https://www.patchorbit.com"
+    "url": "https://patchorbit.com"
   },
   "plugins": [
     {
       "name": "tagline",
-      "description": "Tagline plugin for DOM annotation and resolution.",
+      "description": "Tagline is a pixel-to-code development tool that bridges the gap between running web applications and their source code.",
       "source": "./packages/tagline-relay/src/agent-plugins/claude-code",
       "homepage": "https://github.com/patchorbit/tagline"
     }
