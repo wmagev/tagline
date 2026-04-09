@@ -1,14 +1,38 @@
 {
   "name": "tagline",
   "version": "0.1.0",
+  "description": "Tagline is a pixel-to-code development tool that maps running UI elements to their exact source locations, capturing runtime context (props, state, DOM) for handoff to coding agents via MCP.",
+  "author": {
+    "name": "Patch Orbit",
+    "email": "kaushik@patchorbit.com"
+  },
+  "homepage": "https://github.com/patchorbit/tagline",
+  "repository": "https://github.com/patchorbit/tagline",
+  "license": "MIT",
+  "keywords": [
+    "tagline",
+    "pixel-to-code",
+    "ui-to-code",
+    "dom-annotation",
+    "annotation",
+    "source-mapping",
+    "runtime-context",
+    "element-inspector",
+    "component-inspector",
+    "mcp",
+    "model-context-protocol",
+    "developer-tools",
+    "devtools",
+    "react",
+    "vue",
+    "nextjs",
+    "nuxt"
+  ],
   "mcpServers": {
     "tagline": {
       "type": "stdio",
       "command": "npx",
-      "args": [
-        "-y",
-        "@tagline/mcp"
-      ]
+      "args": ["-y", "@tagline/mcp"]
     }
   }
 }
