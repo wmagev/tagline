@@ -1,6 +1,6 @@
 {
   "name": "tagline",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "CLI for Tagline — pixel-to-code development tool",
   "type": "module",
   "main": "src/bin/tagline.ts",
