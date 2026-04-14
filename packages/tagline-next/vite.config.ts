@@ -1,6 +1,17 @@
 import { defineConfig } from 'vitest/config';
+import path from 'path';
 
 export default defineConfig({
+  resolve: {
+    alias: {
+      // auto-init dynamically imports @tagline/overlay which isn't a direct
+      // dependency — help Vite resolve it for tests (vi.mock intercepts at runtime)
+      '@tagline/overlay': path.resolve(
+        __dirname,
+        '../tagline-overlay/src/index.ts',
+      ),
+    },
+  },
   test: {
     name: '@tagline/next',
     watch: false,
