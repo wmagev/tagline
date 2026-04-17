@@ -66,3 +66,6 @@ packages/tagline-test-fixtures/fixtures/**/.next
 packages/tagline-test-fixtures/fixtures/**/next-env.d.ts
 packages/tagline-test-fixtures/fixtures/**/.nuxt
 packages/tagline-test-fixtures/fixtures/**/.output
+.nx/polygraph
+.claude/worktrees
+.claude/settings.local.json

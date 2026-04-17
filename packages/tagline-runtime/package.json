@@ -1,6 +1,6 @@
 {
   "name": "@tagline/runtime",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Browser-side runtime context capture for Tagline",
   "type": "module",
   "main": "src/index.ts",
