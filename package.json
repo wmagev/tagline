@@ -1,6 +1,6 @@
 {
   "name": "tagline",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "author": {
     "name": "Patch Orbit",
     "email": "kaushik@patchorbit.com",
@@ -106,6 +106,13 @@
         "executor": "nx:run-commands",
         "options": {
           "command": "node scripts/sync-versions.mjs"
+        }
+      },
+      "coverage-badge": {
+        "executor": "nx:run-commands",
+        "dependsOn": ["^test"],
+        "options": {
+          "command": "node scripts/aggregate-coverage.mjs"
         }
       },
       "local-registry": {
