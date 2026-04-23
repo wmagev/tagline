@@ -234,6 +234,9 @@ importers:
 
   packages/tagline-relay:
     dependencies:
+      '@clack/prompts':
+        specifier: ^1.1.0
+        version: 1.1.0
       '@tagline/core':
         specifier: workspace:*
         version: link:../tagline-core
