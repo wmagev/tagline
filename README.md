@@ -151,12 +151,34 @@ export default defineConfig({
 
 Webpack plugin:
 
-```ts
+```js
 // webpack.config.js
 const { TaglineWebpackPlugin } = require('@tagline/react/webpack');
 
+const isDevelopment = process.env.NODE_ENV !== 'production';
+
 module.exports = {
-  plugins: [new TaglineWebpackPlugin()],
+  module: {
+    rules: [
+      {
+        test: /\.[jt]sx?$/,
+        exclude: /node_modules/,
+        enforce: 'pre',
+        use: [
+          {
+            loader: '@tagline/transform/webpack-loader',
+            options: { enabled: isDevelopment },
+          },
+        ],
+      },
+    ],
+  },
+  plugins: [
+    new TaglineWebpackPlugin({
+      enabled: isDevelopment,
+      overlay: true,
+    }),
+  ],
 };
 ```
 
@@ -180,12 +202,34 @@ export default defineConfig({
 
 Webpack plugin:
 
-```ts
+```js
 // webpack.config.js
 const { TaglineWebpackPlugin } = require('@tagline/vue/webpack');
 
+const isDevelopment = process.env.NODE_ENV !== 'production';
+
 module.exports = {
-  plugins: [new TaglineWebpackPlugin()],
+  module: {
+    rules: [
+      {
+        test: /\.[jt]sx?$/,
+        exclude: /node_modules/,
+        enforce: 'pre',
+        use: [
+          {
+            loader: '@tagline/transform/webpack-loader',
+            options: { enabled: isDevelopment },
+          },
+        ],
+      },
+    ],
+  },
+  plugins: [
+    new TaglineWebpackPlugin({
+      enabled: isDevelopment,
+      overlay: true,
+    }),
+  ],
 };
 ```
 
@@ -214,8 +258,30 @@ const {
   TaglineWebpackPlugin,
 } = require('@tagline/transform/plugins/webpack');
 
+const isDevelopment = process.env.NODE_ENV !== 'production';
+
 module.exports = {
-  plugins: [new TaglineWebpackPlugin()],
+  module: {
+    rules: [
+      {
+        test: /\.[jt]sx?$/,
+        exclude: /node_modules/,
+        enforce: 'pre',
+        use: [
+          {
+            loader: '@tagline/transform/webpack-loader',
+            options: { enabled: isDevelopment },
+          },
+        ],
+      },
+    ],
+  },
+  plugins: [
+    new TaglineWebpackPlugin({
+      enabled: isDevelopment,
+      overlay: true,
+    }),
+  ],
 };
 ```
 
