@@ -33,7 +33,7 @@ describe('runInitWizard', () => {
     // Assert
     expect(clack.intro).toHaveBeenCalledWith('Tagline Setup');
     expect(clack.outro).toHaveBeenCalledWith(
-      expect.stringContaining('Start your dev server'),
+      expect.stringContaining('Tagline will take care of the rest'),
     );
   });
 
