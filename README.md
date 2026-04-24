@@ -100,11 +100,28 @@ Once the agent is done with the edits, it calls `tagline.annotation.respond` wit
 
 ---
 
-## Install
+## Getting Started
+
+```bash
+npx tagline init
+```
+
+The setup wizard walks you through two steps:
+
+1. **Connect your coding agent** — select your agent (Claude Code, Copilot, Gemini, Kiro, or others) and the wizard installs the plugin automatically.
+2. **Add to your app** — select your framework and bundler, the wizard installs the right package and shows you the config snippet to add.
+
+That's it. Start your dev server and you're ready to go.
+
+> Prefer to set things up manually, or need finer control? See the [manual setup](#manual-setup) instructions below.
+
+---
+
+## Manual Setup
 
 Tagline has two sides: **app-side** (bundler + framework plugins) and **agent-side** (MCP for your coding agent). Both are needed for the full workflow.
 
-### Step 1 — Add to Your App
+### App-Side — Add to Your Bundler
 
 <details>
 <summary><strong>Next.js (15 + 16)</strong> — <code>npm install -D @tagline/next</code></summary>
@@ -289,17 +306,15 @@ module.exports = {
 
 > **Working examples:** See [`packages/tagline-test-fixtures/fixtures/`](./packages/tagline-test-fixtures/fixtures/) for complete app setups across every supported framework and bundler combination.
 
-### Step 2 — Connect Your Coding Agent
+### Agent-Side — Connect Your Coding Agent
 
-Tagline exposes its full tool surface (12 tools + 4 prompts) via MCP. Agent plugins bundle the MCP config and a skill file that teaches the agent how to use the tools effectively.
-
-For agents with first-class plugin support, install the plugin and you're done:
+Tagline exposes 12 tools and 4 prompts via MCP. Agent plugins bundle the MCP config and a skill file that teaches the agent how to use the tools effectively.
 
 #### Claude Code
 
 ```shell
-/plugin marketplace add patchorbit/tagline
-/plugin install tagline@tagline
+claude plugin marketplace add patchorbit/tagline
+claude plugin install tagline@tagline
 ```
 
 #### GitHub Copilot
