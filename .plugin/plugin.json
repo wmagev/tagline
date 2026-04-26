@@ -27,5 +27,13 @@
     "vue",
     "nextjs",
     "nuxt"
-  ]
+  ],
+  "skills": "./packages/tagline-relay/src/skills",
+  "mcpServers": {
+    "tagline": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@tagline/mcp"]
+    }
+  }
 }
