@@ -1,6 +1,6 @@
 {
   "name": "tagline",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "mcpServers": {
     "tagline": {
       "type": "stdio",
