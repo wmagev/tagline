@@ -45,8 +45,8 @@ That's it. Start your dev server and you're ready to go.
 
 ## Table of Contents
 
-- [What Tagline Does](#what-tagline-does)
 - [Manual Setup](#manual-setup)
+- [What Tagline Does](#what-tagline-does)
 - [How It Works](#how-it-works)
 - [Comparison](#comparison)
 - [Bundler Support](#bundler-support--domsource-mapping)

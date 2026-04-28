@@ -30,7 +30,7 @@ export class FindAnnotationsPrompt implements McpPromptDefinition<
           type: 'text',
           text: `Search for Tagline annotations.
 
-Use the tagline.annotations.search tool with these filters:
+Use the tagline.annotation.search tool with these filters:
 ${args.query ? `- query: "${args.query}"` : ''}
 ${args.file ? `- file: "${args.file}"` : ''}
 ${args.entryId ? `- entryId: "${args.entryId}"` : ''}

@@ -20,10 +20,10 @@ describe('ProcessNextPrompt', () => {
     expect(messages).toHaveLength(1);
     expect(messages[0].role).toBe('user');
     expect(messages[0].content.type).toBe('text');
-    expect(messages[0].content.text).toContain('tagline.annotations.process');
-    expect(messages[0].content.text).toContain('tagline.annotations.respond');
+    expect(messages[0].content.text).toContain('tagline.annotation.process');
+    expect(messages[0].content.text).toContain('tagline.annotation.respond');
     expect(messages[0].content.text).toContain(
-      'tagline.annotations.updateStatus',
+      'tagline.annotation.updateStatus',
     );
   });
 });
