@@ -1,6 +1,6 @@
 {
   "name": "@tagline/manifest",
-  "version": "0.2.4",
+  "version": "0.3.0",
   "description": "Append-only DOM-to-source manifest for Tagline",
   "type": "module",
   "main": "src/index.ts",
