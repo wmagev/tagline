@@ -113,6 +113,7 @@ export const taglineModule = defineNuxtModule<TaglineNuxtOptions>({
       () => {
         const plugin = tagline({
           ...options,
+          rootDir: nuxt.options.rootDir,
           relay: { ...options.relay, autoStart: false },
         });
         // The Vite plugin defaults to `apply: 'serve'` (dev-only). During
