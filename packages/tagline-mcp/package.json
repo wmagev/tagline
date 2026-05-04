@@ -1,6 +1,6 @@
 {
   "name": "@tagline/mcp",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "MCP server for Tagline — connects editors and agents to runtime context",
   "type": "module",
   "main": "src/bin/tagline-mcp.ts",

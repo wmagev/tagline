@@ -1,6 +1,6 @@
 {
   "name": "@tagline/nuxt",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Nuxt module for Tagline",
   "type": "module",
   "main": "src/index.ts",
