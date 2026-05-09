@@ -119,6 +119,7 @@ export const PATHS = {
   AGENT_INSTRUCTIONS: '.tagline/agent-instructions',
 
   // Config files
+  CONFIG_JSON_FILE: 'tagline.config.json',
   CONFIG_FILE: 'tagline.config.ts',
   CONFIG_JS_FILE: 'tagline.config.js',
   VALIDATION_RECIPE: 'tagline.validation.yaml',

@@ -292,6 +292,18 @@ module.exports = {
 
 For plugin configuration options, see the [`@tagline/transform` README](./packages/tagline-transform/README.md).
 
+#### Monorepos
+
+If your frontend app is in a subdirectory (e.g. `apps/web`), pass `--app-root` during init:
+
+```bash
+npx tagline init --app-root apps/web
+```
+
+Or run `npx tagline init` and follow the prompts — the wizard asks if you're in a monorepo.
+
+This creates a `tagline.config.json` at your repo root that tells all Tagline tools where your app lives. CLI commands (`serve`, `stop`, `status`) and agent MCP connections automatically resolve the app root from this config — no extra flags needed.
+
 ### Agent-Side — Connect Your Coding Agent
 
 Tagline exposes 12 tools and 4 prompts via MCP. Agent plugins bundle the MCP config and a skill file that teaches the agent how to use the tools effectively.

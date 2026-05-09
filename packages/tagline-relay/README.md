@@ -24,6 +24,8 @@ tagline mcp       # Run as MCP server via stdio
 
 For use in agent MCP configuration, the standalone `tagline-mcp` binary runs the MCP server directly over stdio without the HTTP/WebSocket relay.
 
+**Monorepo support:** All commands automatically resolve the app root from a `tagline.config.json` file when run from a monorepo root. Run `tagline init --app-root <path>` to generate the config, or let the interactive wizard detect it.
+
 ## Annotation Lifecycle
 
 A developer clicks an element in the running app, types an instruction, and submits it. The annotation moves through the following states:
