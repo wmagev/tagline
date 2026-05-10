@@ -1,6 +1,6 @@
 {
   "name": "@tagline/next",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Next.js integration for Tagline",
   "type": "module",
   "main": "src/index.ts",
