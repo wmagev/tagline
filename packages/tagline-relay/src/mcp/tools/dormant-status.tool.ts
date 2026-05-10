@@ -22,7 +22,10 @@ const DormantStatusToolOutputSchema = McpToolOutputSchema.extend({
   cwd: z
     .string()
     .describe('The working directory where the MCP server was started'),
-  guidance: z.string().describe('Instructions for setting up Tagline'),
+  guidance: z.string().describe('Explanation of why Tagline is not active'),
+  nextSteps: z
+    .string()
+    .describe('Actionable steps for the agent to set up Tagline'),
 });
 
 type DormantStatusToolOutput = z.infer<typeof DormantStatusToolOutputSchema>;
@@ -48,7 +51,16 @@ export class DormantStatusTool implements McpToolDefinition<
       guidance:
         'Tagline is not active in this workspace. ' +
         'No .tagline/ directory was found at or above the current working directory. ' +
-        'To set up Tagline, run `npx tagline init` in your project root.',
+        'The .tagline/ directory is created automatically when the dev server starts ' +
+        'with the Tagline bundler plugin configured.',
+      nextSteps:
+        'To set up Tagline: ' +
+        '(1) Read package.json to detect the framework (next/nuxt/react/vue + vite/webpack), ' +
+        '(2) detect the package manager from lockfiles (pnpm-lock.yaml/yarn.lock/bun.lock), ' +
+        '(3) install the appropriate @tagline/* package as a dev dependency, ' +
+        '(4) edit the bundler config file to add the Tagline plugin, ' +
+        '(5) add .tagline to .gitignore, ' +
+        '(6) ask the user to start their dev server.',
     };
 
     return {

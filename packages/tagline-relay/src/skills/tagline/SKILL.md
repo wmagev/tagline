@@ -1,7 +1,7 @@
 ---
 name: tagline
-description: Work with Tagline — the pixel-to-code bridge. Use when editing or modifying UI components (React, Vue, Next.js, Nuxt), implementing features from captured UI annotations, querying runtime context for source locations, exploring component structure, or when user mentions annotations, queued tasks, UI changes, props, state, DOM, or asks about how elements render at runtime.
-allowed-tools: Read, Edit, Write, mcp__tagline__*, tagline.*, mcp.tagline.*, process_next, check_status, explore_component, find_annotations
+description: Work with Tagline — the pixel-to-code bridge. Use when setting up, initializing, or configuring Tagline for a project, OR when editing or modifying UI components (React, Vue, Next.js, Nuxt), implementing features from captured UI annotations, querying runtime context for source locations, exploring component structure, or when user mentions annotations, queued tasks, UI changes, props, state, DOM, or asks about how elements render at runtime.
+allowed-tools: Read, Edit, Write, Bash, Glob, mcp__tagline__*, tagline.*, mcp.tagline.*, process_next, check_status, explore_component, find_annotations
 ---
 
 # Tagline
@@ -10,6 +10,71 @@ Tagline bridges running UI and source code. It maps every rendered element to it
 
 - **UI → Code**: User clicks an element in the browser, Tagline captures it as an annotation with source location, runtime context, and user intent. You claim and implement it.
 - **Code → UI**: You're editing a source file and want to know what an element looks like at runtime. Query by file and line to get live props, state, and DOM snapshot.
+
+## Setup / Initialization
+
+If `tagline.status` returns `active: false`, Tagline is not yet configured in this workspace. The `.tagline/` directory is created automatically when the dev server starts with the Tagline bundler plugin configured. Follow this procedure to set it up:
+
+1. **Confirm dormant state** — call `tagline.status`. If `active: false`, proceed. Note the `cwd` in the response.
+2. **Detect framework** — read `package.json` (at `cwd`, or at the `appRoot` from `tagline.config.json` if it exists) and match dependencies against the table below.
+3. **Detect package manager** — check which lockfile exists at the project root.
+4. **Install the package** — run the appropriate install command via Bash (e.g., `pnpm add -D @tagline/next`).
+5. **Edit the bundler config** — read the config file and apply the integration pattern. Load `references/config-patterns.md` for the exact import, transformation, and example for each framework.
+6. **Update `.gitignore`** — if `.tagline` is not already listed, append a `# Tagline artifacts` comment and `.tagline` entry.
+7. **Inform the user** — tell them to start (or restart) their dev server. Tagline activates automatically on first run.
+
+### Framework Detection
+
+Check `dependencies` and `devDependencies` in `package.json`. Match top-down (first match wins):
+
+| Dependency          | Framework     |
+| ------------------- | ------------- |
+| `next`              | next          |
+| `nuxt`              | nuxt          |
+| `react` + `vite`    | react-vite    |
+| `react` (no `vite`) | react-webpack |
+| `vue` + `vite`      | vue-vite      |
+| `vue` (no `vite`)   | vue-webpack   |
+| `vite` only         | other-vite    |
+| `webpack` only      | other-webpack |
+
+### Package Mapping
+
+| Framework     | Package                | Config file         |
+| ------------- | ---------------------- | ------------------- |
+| next          | `@tagline/next`      | `next.config.ts`    |
+| nuxt          | `@tagline/nuxt`      | `nuxt.config.ts`    |
+| react-vite    | `@tagline/react`     | `vite.config.ts`    |
+| react-webpack | `@tagline/react`     | `webpack.config.js` |
+| vue-vite      | `@tagline/vue`       | `vite.config.ts`    |
+| vue-webpack   | `@tagline/vue`       | `webpack.config.js` |
+| other-vite    | `@tagline/transform` | `vite.config.ts`    |
+| other-webpack | `@tagline/transform` | `webpack.config.js` |
+
+### Package Manager Detection
+
+| Lockfile                 | Package manager |
+| ------------------------ | --------------- |
+| `pnpm-lock.yaml`         | pnpm            |
+| `yarn.lock`              | yarn            |
+| `bun.lock` / `bun.lockb` | bun             |
+| (none)                   | npm             |
+
+Install command pattern: `<pm> add -D <package>` (pnpm/yarn/bun) or `npm install -D <package>`.
+
+### Monorepo Projects
+
+If `tagline.config.json` exists at the project root with an `appRoot` field, the frontend app lives in that subdirectory. Install packages and find the bundler config relative to `appRoot`.
+
+If the project appears to be a monorepo (e.g., `apps/`, `packages/` directories, workspace config in `package.json`) but no `tagline.config.json` exists, ask the user which directory contains the frontend app. Then write `tagline.config.json` at the project root:
+
+```json
+{ "appRoot": "apps/web" }
+```
+
+### After Setup
+
+The MCP server starts in dormant mode when no `.tagline/` directory exists. After the user starts their dev server, the bundler plugin creates `.tagline/` automatically. The MCP server will need to restart to detect the new workspace and transition to active mode with the full tool suite.
 
 ## Editing Components (Code → UI)
 
