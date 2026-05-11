@@ -27,5 +27,12 @@
     "vue",
     "nextjs",
     "nuxt"
-  ]
+  ],
+  "mcpServers": {
+    "tagline": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@tagline/mcp"]
+    }
+  }
 }

@@ -329,7 +329,7 @@ gemini extensions install https://github.com/patchorbit/tagline
 
 #### Amazon Kiro
 
-Open the Powers panel → **Add power from GitHub** → enter `https://github.com/patchorbit/tagline`.
+Open the Powers panel → **Add power from GitHub** → enter `https://github.com/patchorbit/tagline/tree/main/tagline-power`.
 
 #### Cursor
 

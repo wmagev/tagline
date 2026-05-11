@@ -32,10 +32,7 @@
     "tagline": {
       "type": "stdio",
       "command": "npx",
-      "args": [
-        "-y",
-        "@tagline/mcp"
-      ]
+      "args": ["-y", "@tagline/mcp"]
     }
   }
 }

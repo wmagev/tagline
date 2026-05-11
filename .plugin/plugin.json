@@ -28,15 +28,12 @@
     "nextjs",
     "nuxt"
   ],
-  "skills": "./packages/tagline-relay/src/skills",
+  "skills": "./skills",
   "mcpServers": {
     "tagline": {
       "type": "stdio",
       "command": "npx",
-      "args": [
-        "-y",
-        "@tagline/mcp"
-      ]
+      "args": ["-y", "@tagline/mcp"]
     }
   }
 }
