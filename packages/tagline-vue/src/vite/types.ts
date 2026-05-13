@@ -8,17 +8,9 @@
  * @module @tagline/vue/vite/types
  */
 
-/**
- * RuntimeManager configuration (minus adapter, which is framework-specific).
- */
-export interface TaglineRuntimeOptions {
-  /** Capture phase. @default 1 */
-  phase?: 1 | 2;
-  /** Redact PII from captured data. @default true */
-  redactPII?: boolean;
-  /** CSS selectors to block from capture. @default [] */
-  blockSelectors?: string[];
-}
+import type { TaglineRuntimeOptions } from '@tagline/runtime';
+
+export type { TaglineRuntimeOptions };
 
 /**
  * Vue adapter capture configuration.
