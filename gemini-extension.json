@@ -1,11 +1,15 @@
 {
   "name": "tagline",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Tagline is a pixel-to-code development tool that maps running UI elements to their exact source locations, capturing runtime context (props, state, DOM) for handoff to coding agents via MCP.",
   "mcpServers": {
     "tagline": {
       "command": "npx",
-      "args": ["-y", "tagline", "mcp"],
+      "args": [
+        "-y",
+        "tagline",
+        "mcp"
+      ],
       "cwd": "${workspacePath}"
     }
   }
