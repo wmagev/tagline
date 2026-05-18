@@ -4,11 +4,9 @@ Local relay server and MCP adapter for Tagline.
 
 `@tagline/relay` runs on the developer's machine and bridges the in-browser overlay with coding agents. It provides an HTTP API for annotation management, a WebSocket server for real-time overlay updates, and an MCP server for agent tool access.
 
-## Install
+## Status
 
-```bash
-npm install @tagline/relay
-```
+Not yet published to npm. To use this package, clone the [Tagline monorepo](https://github.com/wmagev/tagline), run `pnpm install && pnpm build:all`, and link the built `dist/packages/` output into your app via a workspace or `file:` dependency.
 
 ## CLI Commands
 
@@ -55,7 +53,7 @@ The relay broadcasts events over WebSocket to keep connected overlay instances i
 
 ## Links
 
-Part of [Tagline](https://github.com/patchorbit/tagline).
+Part of [Tagline](https://github.com/wmagev/tagline).
 
 ## License
 

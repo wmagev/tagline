@@ -4,11 +4,9 @@ Browser-side context capture engine for Tagline.
 
 `@tagline/runtime` runs in the browser during development and captures component props, state, and DOM context when a developer clicks an element. It is framework-agnostic at its core — framework-specific behavior is provided by adapters.
 
-## Install
+## Status
 
-```bash
-npm install @tagline/runtime
-```
+Not yet published to npm. To use this package, clone the [Tagline monorepo](https://github.com/wmagev/tagline), run `pnpm install && pnpm build:all`, and link the built `dist/packages/` output into your app via a workspace or `file:` dependency.
 
 ## Framework Support
 
@@ -101,7 +99,7 @@ See the [Custom Adapters Guide](./CUSTOM_ADAPTERS.md) for the full interface, a 
 
 ## Links
 
-Part of [Tagline](https://github.com/patchorbit/tagline).
+Part of [Tagline](https://github.com/wmagev/tagline).
 
 ## License
 

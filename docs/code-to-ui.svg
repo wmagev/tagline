@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <style>
+      .bg { fill: #0a0a0a; }
+      .panel { fill: #14141a; stroke: #2a2a35; stroke-width: 1; rx: 10; }
+      .panel-title { fill: #ffffff; font-size: 14px; font-weight: 600; }
+      .body { fill: #cbd5e1; font-size: 12px; }
+      .muted { fill: #94a3b8; font-size: 12px; }
+      .caption { fill: #94a3b8; font-size: 13px; font-style: italic; }
+      .code-bg { fill: #0f172a; stroke: #1e293b; stroke-width: 1; rx: 6; }
+      .code { fill: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+      .code-key { fill: #06b6d4; font-family: ui-monospace, monospace; font-size: 12px; }
+      .code-str { fill: #f59e0b; font-family: ui-monospace, monospace; font-size: 12px; }
+      .pill-txt { fill: #94a3b8; font-size: 10px; font-family: ui-monospace, monospace; }
+      .arrow-out { stroke: #f59e0b; stroke-width: 2; fill: none; stroke-dasharray: 6 4; }
+      .arrow-in { stroke: #06b6d4; stroke-width: 2; fill: none; stroke-dasharray: 6 4; }
+    </style>
+    <marker id="ah-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b" />
+    </marker>
+    <marker id="ah-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#06b6d4" />
+    </marker>
+  </defs>
+
+  <rect class="bg" width="960" height="440" />
+
+  <!-- Header -->
+  <g transform="translate(28, 24)">
+    <path d="M14 4 L34 4 L34 28 L14 28 L4 16 Z" fill="#06b6d4" />
+    <circle cx="11" cy="16" r="2" fill="#0a0a0a" />
+    <text x="48" y="22" fill="#ffffff" font-size="18" font-weight="600">tagline</text>
+    <text x="120" y="22" fill="#64748b" font-size="13">code → UI</text>
+  </g>
+
+  <!-- LEFT: coding agent -->
+  <g transform="translate(28, 80)">
+    <rect class="panel" width="280" height="300" />
+    <text class="panel-title" x="16" y="30">$ coding agent</text>
+    <rect x="106" y="20" width="2" height="12" fill="#f59e0b">
+      <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite" />
+    </rect>
+    <text class="body" x="16" y="58">Agent is editing Button.tsx</text>
+
+    <rect class="code-bg" x="16" y="78" width="248" height="92" />
+    <text x="26" y="98" class="code">&lt;Button</text>
+    <text x="34" y="116" class="code-key">variant</text>
+    <text x="80" y="116" class="code">=</text>
+    <text x="88" y="116" class="code-str">"primary"</text>
+    <text x="34" y="134" class="code-key">data-ds</text>
+    <text x="80" y="134" class="code">=</text>
+    <text x="88" y="134" class="code-str">"A1B2C3D4"</text>
+    <text x="26" y="152" class="code">/&gt;</text>
+
+    <text class="muted" x="16" y="192">Tool call</text>
+    <rect class="code-bg" x="16" y="206" width="248" height="32" />
+    <text x="26" y="226" class="code-key">query.bySource</text>
+    <text x="120" y="226" class="code">(</text>
+    <text x="126" y="226" class="code-str">"Button.tsx:12"</text>
+    <text x="232" y="226" class="code">)</text>
+
+    <text class="muted" x="16" y="264">Agent asks: "what is rendering</text>
+    <text class="muted" x="16" y="280">at Button.tsx line 12 right now?"</text>
+  </g>
+
+  <!-- MIDDLE: request/response -->
+  <g transform="translate(326, 80)">
+    <!-- outbound arrow -->
+    <text class="caption" x="48" y="48">"What's rendering at</text>
+    <text class="caption" x="48" y="66">Button.tsx line 12?"</text>
+    <path class="arrow-out" d="M16 90 L290 90" marker-end="url(#ah-amber)" />
+    <!-- inbound arrow -->
+    <path class="arrow-in" d="M290 130 L16 130" marker-end="url(#ah-cyan)" />
+    <text class="muted" x="120" y="160">response</text>
+    <rect class="code-bg" x="40" y="174" width="232" height="108" />
+    <text x="52" y="194" class="code">{</text>
+    <text x="62" y="212" class="code-str">"componentProps"</text>
+    <text x="186" y="212" class="code">: {...},</text>
+    <text x="62" y="230" class="code-str">"componentState"</text>
+    <text x="186" y="230" class="code">: {...},</text>
+    <text x="62" y="248" class="code-str">"domSnapshot"</text>
+    <text x="172" y="248" class="code">: {...},</text>
+    <text x="62" y="266" class="code-str">"renderedClasses"</text>
+    <text x="186" y="266" class="code">: [...]</text>
+    <text x="52" y="282" class="code">}</text>
+  </g>
+
+  <!-- RIGHT: live browser -->
+  <g transform="translate(652, 80)">
+    <rect class="panel" width="280" height="300" />
+    <circle cx="32" cy="28" r="4" fill="#ef4444" />
+    <circle cx="48" cy="28" r="4" fill="#f59e0b" />
+    <circle cx="64" cy="28" r="4" fill="#22c55e" />
+    <rect x="84" y="22" width="180" height="14" rx="3" fill="#1e293b" />
+    <text x="92" y="32" class="pill-txt">localhost:5173</text>
+
+    <!-- Faux app -->
+    <circle cx="64" cy="92" r="18" fill="#06b6d4" opacity="0.4" />
+    <rect x="100" y="84" width="156" height="8" rx="2" fill="#334155" />
+    <rect x="100" y="100" width="120" height="8" rx="2" fill="#334155" />
+    <rect x="44" y="148" width="80" height="32" rx="6" fill="#06b6d4" />
+    <text x="68" y="170" fill="#0f172a" font-size="14" font-weight="600">Save</text>
+
+    <text class="muted" x="16" y="212">Tagline's runtime manager</text>
+    <text class="muted" x="16" y="228">captures the DOM snapshot,</text>
+    <text class="muted" x="16" y="244">props, state, and rendered</text>
+    <text class="muted" x="16" y="260">attributes</text>
+    <text class="muted" x="16" y="284">— directly from the running app</text>
+  </g>
+
+  <!-- Footer caption -->
+  <text class="caption" x="480" y="416" text-anchor="middle">
+    The agent sees the live DOM before editing and verifies the result after — no human interaction needed.
+  </text>
+</svg>

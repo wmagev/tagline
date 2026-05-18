@@ -2,11 +2,9 @@
 
 React adapter for Tagline — fiber walking, props/state extraction, and bundler plugins.
 
-## Install
+## Status
 
-```bash
-npm install -D @tagline/react
-```
+Not yet published to npm. To use this package, clone the [Tagline monorepo](https://github.com/wmagev/tagline), run `pnpm install && pnpm build:all`, and link the built `dist/packages/` output into your app via a workspace or `file:` dependency.
 
 ## Vite
 
@@ -87,4 +85,4 @@ Hooks use semantic names based on their inferred type: `state_0`, `ref_0`, `memo
 
 ---
 
-Part of the [Tagline](https://github.com/patchorbit/tagline) monorepo. License: MIT.
+Part of the [Tagline](https://github.com/wmagev/tagline) monorepo. License: MIT.

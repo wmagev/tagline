@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <style>
+      .bg { fill: #0a0a0a; }
+      .panel { fill: #14141a; stroke: #2a2a35; stroke-width: 1; rx: 10; }
+      .panel-title { fill: #ffffff; font-size: 14px; font-weight: 600; }
+      .body { fill: #cbd5e1; font-size: 12px; }
+      .muted { fill: #94a3b8; font-size: 12px; }
+      .caption { fill: #94a3b8; font-size: 13px; font-style: italic; }
+      .quote { fill: #f59e0b; font-size: 12px; font-style: italic; }
+      .code-bg { fill: #0f172a; stroke: #1e293b; stroke-width: 1; rx: 6; }
+      .code { fill: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+      .code-key { fill: #06b6d4; font-family: ui-monospace, monospace; font-size: 12px; }
+      .code-str { fill: #f59e0b; font-family: ui-monospace, monospace; font-size: 12px; }
+      .code-add { fill: #22c55e; font-family: ui-monospace, monospace; font-size: 12px; }
+      .pill-txt { fill: #94a3b8; font-size: 10px; font-family: ui-monospace, monospace; }
+      .arrow { stroke: #06b6d4; stroke-width: 2; fill: none; stroke-dasharray: 6 4; }
+    </style>
+    <marker id="ah-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#06b6d4" />
+    </marker>
+  </defs>
+
+  <rect class="bg" width="960" height="440" />
+
+  <!-- Header -->
+  <g transform="translate(28, 24)">
+    <path d="M14 4 L34 4 L34 28 L14 28 L4 16 Z" fill="#06b6d4" />
+    <circle cx="11" cy="16" r="2" fill="#0a0a0a" />
+    <text x="48" y="22" fill="#ffffff" font-size="18" font-weight="600">tagline</text>
+    <text x="120" y="22" fill="#64748b" font-size="13">UI → code</text>
+  </g>
+
+  <!-- LEFT: developer in browser -->
+  <g transform="translate(28, 80)">
+    <rect class="panel" width="280" height="300" />
+    <circle cx="32" cy="28" r="4" fill="#ef4444" />
+    <circle cx="48" cy="28" r="4" fill="#f59e0b" />
+    <circle cx="64" cy="28" r="4" fill="#22c55e" />
+    <rect x="84" y="22" width="180" height="14" rx="3" fill="#1e293b" />
+    <text x="92" y="32" class="pill-txt">localhost:5173</text>
+
+    <!-- Faux app -->
+    <circle cx="64" cy="92" r="18" fill="#06b6d4" opacity="0.4" />
+    <rect x="100" y="84" width="156" height="8" rx="2" fill="#334155" />
+    <rect x="100" y="100" width="120" height="8" rx="2" fill="#334155" />
+    <rect x="44" y="148" width="80" height="32" rx="6" fill="#06b6d4" />
+    <text x="68" y="170" fill="#0f172a" font-size="14" font-weight="600">Save</text>
+    <!-- Picker cursor on the Save button -->
+    <path d="M118 184 L118 208 L124 202 L130 208 L134 204 L128 198 L138 198 Z" fill="white" stroke="#0a0a0a" stroke-width="0.5" />
+
+    <text class="muted" x="16" y="232">Developer clicks element,</text>
+    <text class="muted" x="16" y="248">types an instruction:</text>
+    <rect class="code-bg" x="16" y="262" width="248" height="28" />
+    <text x="26" y="280" class="quote">"make this button use the primary color"</text>
+  </g>
+
+  <!-- MIDDLE: annotation envelope -->
+  <g transform="translate(326, 80)">
+    <text class="muted" x="120" y="40">annotation</text>
+    <rect class="code-bg" x="40" y="56" width="232" height="128" />
+    <text x="52" y="76" class="code">{</text>
+    <text x="62" y="94" class="code-str">"element"</text>
+    <text x="138" y="94" class="code">:</text>
+    <text x="148" y="94" class="code-str">"Button"</text>
+    <text x="62" y="112" class="code-str">"source"</text>
+    <text x="128" y="112" class="code">:</text>
+    <text x="138" y="112" class="code-str">"Button.tsx:12"</text>
+    <text x="62" y="130" class="code-str">"intent"</text>
+    <text x="122" y="130" class="code">:</text>
+    <text x="132" y="130" class="code-str">"use primary..."</text>
+    <text x="62" y="148" class="code-str">"context"</text>
+    <text x="130" y="148" class="code">: {</text>
+    <text x="78" y="166" class="code">props, state, DOM</text>
+    <text x="62" y="184" class="code">  }</text>
+    <text x="52" y="200" class="code">}</text>
+    <path class="arrow" d="M16 232 L290 232" marker-end="url(#ah-cyan)" />
+    <text class="caption" x="48" y="262">queued in the relay,</text>
+    <text class="caption" x="48" y="280">claimed by the agent via MCP</text>
+  </g>
+
+  <!-- RIGHT: coding agent edits source -->
+  <g transform="translate(652, 80)">
+    <rect class="panel" width="280" height="300" />
+    <text class="panel-title" x="16" y="30">$ coding agent</text>
+    <rect x="106" y="20" width="2" height="12" fill="#f59e0b">
+      <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite" />
+    </rect>
+    <text class="body" x="16" y="58">Claims annotation, resolves</text>
+    <text class="body" x="16" y="74">to source, edits the exact line</text>
+
+    <text class="pill-txt" x="16" y="106">Button.tsx:12</text>
+    <rect class="code-bg" x="16" y="118" width="248" height="116" />
+    <text x="26" y="138" class="code">&lt;Button</text>
+    <text x="34" y="156" class="code-add">+ variant=</text>
+    <text x="118" y="156" class="code-str">"primary"</text>
+    <text x="34" y="174" class="code-key">data-ds</text>
+    <text x="80" y="174" class="code">=</text>
+    <text x="88" y="174" class="code-str">"A1B2C3D4"</text>
+    <text x="34" y="192" class="code-key">onClick</text>
+    <text x="84" y="192" class="code">={handleSave}</text>
+    <text x="26" y="210" class="code">/&gt;</text>
+
+    <text class="muted" x="16" y="256">Posts a response back to</text>
+    <text class="muted" x="16" y="272">the relay; overlay updates</text>
+    <text class="muted" x="16" y="288">live via WebSocket</text>
+  </g>
+
+  <!-- Footer caption -->
+  <text class="caption" x="480" y="416" text-anchor="middle">
+    Click any element, describe the change in plain English, and the agent implements it at the right file and line.
+  </text>
+</svg>

@@ -2,11 +2,9 @@
 
 Standalone MCP server that connects coding agents to Tagline's runtime context via the Model Context Protocol.
 
-## Install
+## Status
 
-```bash
-npm install @tagline/mcp
-```
+Not yet published to npm. To use this package, clone the [Tagline monorepo](https://github.com/wmagev/tagline), run `pnpm install && pnpm build:all`, and link the built `dist/packages/` output into your app via a workspace or `file:` dependency.
 
 Or use directly without installing:
 
@@ -145,7 +143,7 @@ Returned by `tagline.annotation.get`, `tagline.annotation.process`, and related 
 
 ## Links
 
-Part of [Tagline](https://github.com/patchorbit/tagline).
+Part of [Tagline](https://github.com/wmagev/tagline).
 
 ## License
 

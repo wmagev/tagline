@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <style>
+      .bg { fill: #0a0a0a; }
+      .panel { fill: #14141a; stroke: #2a2a35; stroke-width: 1; rx: 10; }
+      .panel-title { fill: #ffffff; font-size: 15px; font-weight: 600; }
+      .step-num { fill: #06b6d4; font-size: 18px; font-weight: 700; }
+      .body { fill: #cbd5e1; font-size: 11.5px; }
+      .muted { fill: #64748b; font-size: 11px; }
+      .code-bg { fill: #0f172a; stroke: #1e293b; stroke-width: 1; rx: 6; }
+      .code { fill: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+      .code-key { fill: #06b6d4; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+      .code-str { fill: #f59e0b; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+      .arrow { stroke: #475569; stroke-width: 1.5; fill: none; stroke-dasharray: 4 3; }
+      .arrow-solid { stroke: #06b6d4; stroke-width: 1.5; fill: none; }
+      .pill { fill: #1e293b; stroke: #334155; stroke-width: 1; rx: 4; }
+      .pill-txt { fill: #94a3b8; font-size: 10px; font-family: ui-monospace, monospace; }
+      .accent { fill: #06b6d4; }
+      .amber { fill: #f59e0b; }
+      .dot-g { fill: #22c55e; }
+    </style>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569" />
+    </marker>
+    <marker id="arrowhead-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#06b6d4" />
+    </marker>
+  </defs>
+
+  <rect class="bg" width="960" height="540" />
+
+  <!-- Header / brand -->
+  <g transform="translate(28, 24)">
+    <path d="M14 4 L34 4 L34 28 L14 28 L4 16 Z" fill="#06b6d4" />
+    <circle cx="11" cy="16" r="2" fill="#0a0a0a" />
+    <text x="48" y="22" fill="#ffffff" font-size="18" font-weight="600">tagline</text>
+    <text x="120" y="22" fill="#64748b" font-size="13">architecture</text>
+  </g>
+
+  <!-- Panel 1: Inject -->
+  <g transform="translate(28, 80)">
+    <rect class="panel" width="216" height="430" />
+    <text class="step-num" x="16" y="34">1</text>
+    <text class="panel-title" x="32" y="34">Inject</text>
+    <text class="body" x="16" y="60">Vite, Webpack, or Turbopack</text>
+    <text class="body" x="16" y="76">plugin hooks into the transform</text>
+    <text class="body" x="16" y="92">phase</text>
+
+    <rect class="code-bg" x="16" y="110" width="184" height="92" />
+    <text x="26" y="130" class="code">&lt;Button</text>
+    <text x="34" y="148" class="code-key">data-ds</text>
+    <text x="80" y="148" class="code">=</text>
+    <text x="88" y="148" class="code-str">"A1B2C3D4"</text>
+    <text x="34" y="166" class="code-key">onClick</text>
+    <text x="84" y="166" class="code">={handleSave}</text>
+    <text x="26" y="184" class="code">/&gt;</text>
+
+    <text class="body" x="16" y="222">AST walk finds every</text>
+    <text class="body" x="16" y="238">JSX/TSX/Vue element</text>
+    <text class="body" x="16" y="254">and injects a stable ID</text>
+
+    <line class="arrow" x1="108" y1="276" x2="108" y2="304" marker-end="url(#arrowhead)" />
+
+    <text class="panel-title" x="16" y="332" font-size="13">Manifest</text>
+    <text class="body" x="16" y="354">Append-only JSONL maps</text>
+    <text class="body" x="16" y="370">each ID to file, line, col,</text>
+    <text class="body" x="16" y="386">and component name</text>
+    <rect class="pill" x="16" y="400" width="116" height="18" />
+    <text class="pill-txt" x="24" y="413">.tagline/manifest.jsonl</text>
+  </g>
+
+  <!-- Panel 2: Annotate -->
+  <g transform="translate(260, 80)">
+    <rect class="panel" width="216" height="430" />
+    <text class="step-num" x="16" y="34">2</text>
+    <text class="panel-title" x="32" y="34">Annotate</text>
+    <text class="body" x="16" y="60">Describe what you want changed</text>
+
+    <!-- Browser chrome -->
+    <rect class="code-bg" x="16" y="80" width="184" height="158" />
+    <circle cx="28" cy="94" r="3" fill="#ef4444" />
+    <circle cx="40" cy="94" r="3" fill="#f59e0b" />
+    <circle cx="52" cy="94" r="3" fill="#22c55e" />
+    <rect x="66" y="88" width="124" height="12" rx="3" fill="#1e293b" />
+    <text x="74" y="97" class="pill-txt">localhost:5173</text>
+
+    <!-- Faux UI -->
+    <circle cx="40" cy="138" r="10" fill="#06b6d4" opacity="0.4" />
+    <rect x="60" y="132" width="118" height="6" rx="2" fill="#334155" />
+    <rect x="60" y="146" width="80" height="6" rx="2" fill="#334155" />
+    <rect x="32" y="180" width="50" height="22" rx="4" fill="#06b6d4" />
+    <text x="42" y="195" fill="#0f172a" font-size="11" font-weight="600">Save</text>
+    <!-- Picker cursor -->
+    <path d="M168 198 L168 218 L172 214 L176 218 L178 216 L174 212 L180 212 Z" fill="white" />
+
+    <text class="body" x="16" y="262">Framework adapter walks</text>
+    <text class="body" x="16" y="278">fibers/VNodes to capture</text>
+    <text class="body" x="16" y="294">props, state, and DOM</text>
+
+    <text class="body" x="16" y="324">Overlay (Lit shadow DOM)</text>
+    <text class="body" x="16" y="340">lets you click any element</text>
+    <text class="body" x="16" y="356">and type an instruction</text>
+
+    <rect class="pill" x="16" y="372" width="184" height="42" />
+    <text class="pill-txt" x="24" y="388">"make this button use the</text>
+    <text class="pill-txt" x="24" y="404">primary color"</text>
+  </g>
+
+  <!-- Panel 3: Relay -->
+  <g transform="translate(492, 80)">
+    <rect class="panel" width="216" height="430" />
+    <circle cx="22" cy="28" r="4" class="dot-g" />
+    <text class="panel-title" x="34" y="34">relay :4318</text>
+
+    <text class="body" x="16" y="64">Localhost Fastify daemon —</text>
+    <text class="body" x="16" y="80">single source of truth between</text>
+    <text class="body" x="16" y="96">the browser and the agent</text>
+
+    <!-- Annotation list -->
+    <g transform="translate(16, 116)">
+      <rect class="code-bg" width="184" height="28" />
+      <circle cx="14" cy="14" r="3" fill="#22c55e" />
+      <text x="26" y="18" class="pill-txt">ann_3f5a</text>
+      <text x="76" y="18" class="code">Change button color</text>
+    </g>
+    <g transform="translate(16, 152)">
+      <rect class="code-bg" width="184" height="28" />
+      <circle cx="14" cy="14" r="3" fill="#f59e0b" />
+      <text x="26" y="18" class="pill-txt">ann_1c4b</text>
+      <text x="76" y="18" class="code">Add loading spinner</text>
+    </g>
+    <g transform="translate(16, 188)">
+      <rect class="code-bg" width="184" height="28" />
+      <circle cx="14" cy="14" r="3" fill="#64748b" />
+      <text x="26" y="18" class="pill-txt">ann_9e2d</text>
+      <text x="76" y="18" class="code">Fix padding on header</text>
+    </g>
+
+    <text class="body" x="16" y="248">Serves annotations + element</text>
+    <text class="body" x="16" y="264">context to the agent</text>
+
+    <!-- Transport pills -->
+    <rect class="pill" x="16" y="284" width="48" height="22" rx="4" />
+    <text class="pill-txt" x="24" y="299">REST</text>
+    <rect class="pill" x="72" y="284" width="72" height="22" rx="4" />
+    <text class="pill-txt" x="80" y="299">WebSocket</text>
+    <rect class="pill" x="152" y="284" width="40" height="22" rx="4" />
+    <text class="pill-txt" x="164" y="299">MCP</text>
+
+    <text class="body" x="16" y="338">File lock prevents duplicate</text>
+    <text class="body" x="16" y="354">instances across dev server</text>
+    <text class="body" x="16" y="370">restarts</text>
+
+    <rect class="pill" x="16" y="390" width="128" height="18" />
+    <text class="pill-txt" x="24" y="403">.tagline/relay.lock</text>
+  </g>
+
+  <!-- Panel 4: Coding agent -->
+  <g transform="translate(724, 80)">
+    <rect class="panel" width="208" height="430" />
+    <text class="panel-title" x="16" y="34">$ coding agent</text>
+    <rect x="106" y="22" width="2" height="14" fill="#f59e0b">
+      <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite" />
+    </rect>
+
+    <!-- 3. Resolve -->
+    <text class="step-num" x="16" y="74">3</text>
+    <text class="panel-title" x="32" y="74">Resolve</text>
+    <text class="body" x="16" y="100">Agent calls tagline.resolve</text>
+    <text class="body" x="16" y="116">via MCP, looks up the ID in</text>
+    <text class="body" x="16" y="132">the manifest, gets back</text>
+    <text class="body" x="16" y="148">file + line + col</text>
+
+    <rect class="code-bg" x="16" y="166" width="176" height="36" />
+    <text x="26" y="180" class="code-key">A1B2C3D4</text>
+    <text x="26" y="194" class="code-str">Button.tsx:12:4</text>
+
+    <!-- 4. Fix -->
+    <text class="step-num" x="16" y="248">4</text>
+    <text class="panel-title" x="32" y="248">Fix</text>
+    <text class="body" x="16" y="274">Agent edits the exact file</text>
+    <text class="body" x="16" y="290">and line, posts a response</text>
+    <text class="body" x="16" y="306">back through the relay</text>
+
+    <rect class="code-bg" x="16" y="324" width="176" height="58" />
+    <text x="26" y="342" class="code">&lt;Button</text>
+    <text x="34" y="358" class="accent" font-family="ui-monospace, monospace" font-size="11">+ variant=</text>
+    <text x="96" y="358" class="code-str">"primary"</text>
+    <text x="26" y="374" class="code">/&gt;</text>
+
+    <text class="muted" x="16" y="408">overlay shows the response</text>
+    <text class="muted" x="16" y="422">in real time via WebSocket</text>
+  </g>
+
+  <!-- Cross-panel arrows -->
+  <path class="arrow-solid" d="M244 290 L260 290" marker-end="url(#arrowhead-c)" />
+  <path class="arrow-solid" d="M476 290 L492 290" marker-end="url(#arrowhead-c)" />
+  <path class="arrow-solid" d="M708 290 L724 290" marker-end="url(#arrowhead-c)" />
+</svg>

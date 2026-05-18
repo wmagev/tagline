@@ -4,11 +4,9 @@ Lit web components for Tagline's in-app overlay UI. Uses shadow DOM for CSS/JS i
 
 `@tagline/overlay` renders the element picker, annotation panel, and draggable tab inside the running app. It connects to the relay via WebSocket and queries the runtime for live component context. Because it uses shadow DOM, it does not interfere with the host application's styles or JavaScript.
 
-## Install
+## Status
 
-```bash
-npm install @tagline/overlay
-```
+Not yet published to npm. To use this package, clone the [Tagline monorepo](https://github.com/wmagev/tagline), run `pnpm install && pnpm build:all`, and link the built `dist/packages/` output into your app via a workspace or `file:` dependency.
 
 This package is usually installed automatically by a framework adapter (`@tagline/next`, `@tagline/nuxt`) rather than added directly.
 
@@ -48,7 +46,7 @@ The overlay renders inside a shadow root to prevent CSS and JavaScript conflicts
 
 ## Links
 
-Part of [Tagline](https://github.com/patchorbit/tagline).
+Part of [Tagline](https://github.com/wmagev/tagline).
 
 ## License
 

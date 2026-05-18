@@ -1,40 +1,25 @@
 <p align="center">
-  <img src="./docs/logo.png" alt="Tagline" width="200" />
+  <img src="./docs/logo.svg" alt="Tagline" width="200" />
 </p>
 
 <h1 align="center">Tagline</h1>
 
 <p align="center">
-  <a href="https://www.npmjs.com/search?q=%40tagline"><img src="https://img.shields.io/npm/v/%40tagline/core?label=npm&color=cb3837" alt="npm version" /></a>
-  <a href="https://github.com/patchorbit/tagline/actions"><img src="https://img.shields.io/github/actions/workflow/status/patchorbit/tagline/ci.yml?label=CI" alt="CI status" /></a>
-  <a href="#"><img src="https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/Narrator/1bedc40fc56874758abd3b7caf4d6748/raw/tagline-coverage.json" alt="test coverage" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" /></a>
   <img src="https://img.shields.io/badge/TypeScript-5.x-3178c6?logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/node-%3E%3D18-417e38?logo=node.js&logoColor=white" alt="Node.js >= 18" />
-  <a href="https://github.com/patchorbit/tagline/pulls"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen" alt="PRs welcome" /></a>
+  <img src="https://img.shields.io/badge/status-unreleased-orange" alt="Status: unreleased" />
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@tagline/react"><img src="https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black" alt="React" /></a>
-  <a href="https://www.npmjs.com/package/@tagline/vue"><img src="https://img.shields.io/badge/Vue-4FC08D?style=flat&logo=vuedotjs&logoColor=white" alt="Vue" /></a>
-  <a href="https://www.npmjs.com/package/@tagline/next"><img src="https://img.shields.io/badge/Next.js-000000?style=flat&logo=nextdotjs&logoColor=white" alt="Next.js" /></a>
-  <a href="https://www.npmjs.com/package/@tagline/nuxt"><img src="https://img.shields.io/badge/Nuxt-00DC82?style=flat&logo=nuxt&logoColor=white" alt="Nuxt" /></a>
+  <img src="https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/Vue-4FC08D?style=flat&logo=vuedotjs&logoColor=white" alt="Vue" />
+  <img src="https://img.shields.io/badge/Next.js-000000?style=flat&logo=nextdotjs&logoColor=white" alt="Next.js" />
+  <img src="https://img.shields.io/badge/Nuxt-00DC82?style=flat&logo=nuxt&logoColor=white" alt="Nuxt" />
   &nbsp;&nbsp;
-  <a href="https://www.npmjs.com/package/@tagline/transform"><img src="https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white" alt="Vite" /></a>
-  <a href="https://www.npmjs.com/package/@tagline/transform"><img src="https://img.shields.io/badge/Webpack-8DD6F9?style=flat&logo=webpack&logoColor=black" alt="Webpack" /></a>
-  <a href="https://www.npmjs.com/package/@tagline/transform"><img src="https://img.shields.io/badge/Turbopack-000000?style=flat&logo=turborepo&logoColor=white" alt="Turbopack" /></a>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Claude_Code-d97706?style=flat&logo=anthropic&logoColor=white" alt="Claude Code" />
-  <img src="https://img.shields.io/badge/GitHub_Copilot-000?style=flat&logo=githubcopilot&logoColor=white" alt="GitHub Copilot" />
-  <a href="https://cursor.directory/plugins/tagline"><img src="https://img.shields.io/badge/Cursor-000?style=flat&logo=cursor&logoColor=white" alt="Cursor" /></a>
-  <a href="https://geminicli.com/extensions/?name=patchorbittagline"><img src="https://img.shields.io/badge/Gemini-4285F4?style=flat&logo=googlegemini&logoColor=white" alt="Gemini" /></a>
-  <img src="https://img.shields.io/badge/Kiro-a855f7?style=flat&logoColor=white" alt="Kiro" />
-</p>
-
-<p align="center">
-  <a href="https://tagline.com"><img src="./docs/demo.gif" alt="Tagline demo — click an element, capture context, resolve to source" /></a>
+  <img src="https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/Webpack-8DD6F9?style=flat&logo=webpack&logoColor=black" alt="Webpack" />
+  <img src="https://img.shields.io/badge/Turbopack-000000?style=flat&logo=turborepo&logoColor=white" alt="Turbopack" />
 </p>
 
 ---
@@ -43,22 +28,28 @@
 
 Tagline bridges both directions: click a DOM element to tell your agent what to change, or let your agent query any source location to see exactly what it looks like live in the browser. Build-time stable IDs, deep runtime context (props, state, DOM), framework-agnostic, any MCP-compatible agent. Zero production impact.
 
+> [!IMPORTANT]
+> **Status: unreleased.** Packages aren't published to npm yet, and agent-plugin marketplaces (Claude Code, GitHub Copilot, Gemini CLI, Cursor, Kiro) don't host this fork. To try it out, build from source — see [Getting Started](#getting-started) below.
+
 ---
 
 ## Getting Started
 
+Tagline isn't on npm yet. To run it locally:
+
 ```bash
-npx tagline init
+git clone https://github.com/wmagev/tagline.git
+cd tagline
+pnpm install
+pnpm build:all
 ```
 
-The setup wizard walks you through two steps:
+This builds every workspace package into `dist/packages/`. From there you can:
 
-1. **Connect your coding agent** — select your agent (Claude Code, Copilot, Gemini, Kiro, or others) and the wizard installs the plugin automatically.
-2. **Add to your app** — select your framework and bundler, the wizard installs the right package and shows you the config snippet to add.
+- **Try it in a sample app** — browse [`packages/tagline-test-fixtures/fixtures/`](./packages/tagline-test-fixtures/fixtures/) for ready-to-run apps across every framework/bundler combination.
+- **Wire it into your own app** — use pnpm/npm workspace links or `file:` dependencies to point at the built packages. See [Manual Setup](#manual-setup) below.
 
-That's it. Start your dev server and you're ready to go.
-
-> Prefer to set things up manually, or need finer control? See the [manual setup](#manual-setup) instructions below.
+Once everything is published, `npx tagline init` will handle this end-to-end automatically.
 
 ---
 
@@ -69,7 +60,7 @@ That's it. Start your dev server and you're ready to go.
 Your agent calls `tagline.query.bySource` with a file path and line number and gets back the live DOM snapshot, current props, component state, and rendered attributes — directly from the running browser. No human interaction needed.
 
 <p align="center">
-  <img src="./docs/code-to-ui.png" alt="Code → UI: Let the agent see the browser" width="900" />
+  <img src="./docs/code-to-ui.svg" alt="Code → UI: Let the agent see the browser" width="900" />
 </p>
 
 > [!TIP]
@@ -82,7 +73,7 @@ Your agent calls `tagline.query.bySource` with a file path and line number and g
 Click any element in the browser overlay, describe the change in plain English, and submit. Tagline captures the element's source location, runtime context, and your instruction as an annotation. The agent claims it, navigates to the exact file and line, and implements the change. The overlay shows the agent's response in real time via WebSocket.
 
 <p align="center">
-  <img src="./docs/ui-to-code.png" alt="UI → Code: Point and tell" width="900" />
+  <img src="./docs/ui-to-code.svg" alt="UI → Code: Point and tell" width="900" />
 </p>
 
 ### More
@@ -100,15 +91,15 @@ Click any element in the browser overlay, describe the change in plain English, 
 
 ## Manual Setup
 
-> [!NOTE]
-> `npx tagline init` handles both steps below automatically. Use manual setup only if you need finer control.
-
 Tagline has two sides: **app-side** (bundler + framework plugins) and **agent-side** (MCP for your coding agent). Both are needed for the full workflow.
+
+> [!NOTE]
+> Until packages ship to npm, replace the `npm install` lines below with a workspace link or `file:` dependency pointing at the built `dist/packages/tagline-<name>` directory in your local clone.
 
 ### App-Side — Add to Your Bundler
 
 <details>
-<summary><strong>Next.js (15 + 16)</strong> — <code>npm install -D @tagline/next</code></summary>
+<summary><strong>Next.js (15 + 16)</strong> — <code>@tagline/next</code></summary>
 
 ```ts
 // next.config.ts
@@ -123,7 +114,7 @@ export default withTagline()(nextConfig);
 </details>
 
 <details>
-<summary><strong>Nuxt 3+</strong> — <code>npm install -D @tagline/nuxt</code></summary>
+<summary><strong>Nuxt 3+</strong> — <code>@tagline/nuxt</code></summary>
 
 ```ts
 // nuxt.config.ts
@@ -135,7 +126,7 @@ export default defineNuxtConfig({
 </details>
 
 <details>
-<summary><strong>React 18–19</strong> — <code>npm install -D @tagline/react</code></summary>
+<summary><strong>React 18–19</strong> — <code>@tagline/react</code></summary>
 
 Vite plugin:
 
@@ -186,7 +177,7 @@ module.exports = {
 </details>
 
 <details>
-<summary><strong>Vue 3+</strong> — <code>npm install -D @tagline/vue</code></summary>
+<summary><strong>Vue 3+</strong> — <code>@tagline/vue</code></summary>
 
 Vite plugin:
 
@@ -237,7 +228,7 @@ module.exports = {
 </details>
 
 <details>
-<summary><strong>Any framework</strong> — <code>npm install -D @tagline/transform</code> (DOM→source mapping only, no runtime capture)</summary>
+<summary><strong>Any framework</strong> — <code>@tagline/transform</code> (DOM→source mapping only, no runtime capture)</summary>
 
 Vite plugin:
 
@@ -294,75 +285,45 @@ For plugin configuration options, see the [`@tagline/transform` README](./packag
 
 #### Monorepos
 
-If your frontend app is in a subdirectory (e.g. `apps/web`), pass `--app-root` during init:
+If your frontend app is in a subdirectory (e.g. `apps/web`), point the CLI at it explicitly:
 
 ```bash
-npx tagline init --app-root apps/web
+node ./dist/packages/tagline-cli/bin/tagline.js init --app-root apps/web
 ```
-
-Or run `npx tagline init` and follow the prompts — the wizard asks if you're in a monorepo.
 
 This creates a `tagline.config.json` at your repo root that tells all Tagline tools where your app lives. CLI commands (`serve`, `stop`, `status`) and agent MCP connections automatically resolve the app root from this config — no extra flags needed.
 
 ### Agent-Side — Connect Your Coding Agent
 
-Tagline exposes 12 tools and 4 prompts via MCP. Agent plugins bundle the MCP config and a skill file that teaches the agent how to use the tools effectively.
-
-#### Claude Code
-
-```shell
-claude plugin marketplace add patchorbit/tagline
-claude plugin install tagline@tagline
-```
-
-#### GitHub Copilot
-
-```bash
-copilot plugin install patchorbit/tagline
-```
-
-#### Gemini CLI
-
-```bash
-gemini extensions install https://github.com/patchorbit/tagline
-```
-
-#### Amazon Kiro
-
-Open the Powers panel → **Add power from GitHub** → enter `https://github.com/patchorbit/tagline/tree/main/tagline-power`.
-
-#### Cursor
-
-<a href="https://cursor.directory/plugins/tagline"><img src="https://img.shields.io/badge/Add_to_Cursor-000?style=for-the-badge&logo=cursor&logoColor=white" alt="Add to Cursor" /></a>
-
-#### Any agent (Skills and MCP)
-
-Install the Tagline skills:
-
-```sh
-npx skills add patchorbit/tagline
-```
-
-Then add this MCP config to your agent:
+Tagline exposes 12 tools and 4 prompts via MCP. Once published, distribution-specific plugin bundles will install the MCP config and a skill file automatically. Until then, point your agent at the local MCP server directly:
 
 ```json
 {
   "mcpServers": {
     "tagline": {
       "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "@tagline/mcp"]
+      "command": "node",
+      "args": ["/absolute/path/to/tagline/dist/packages/tagline-mcp/bin/tagline-mcp.js"]
     }
   }
 }
 ```
+
+Planned distribution channels (not yet live):
+
+- **Claude Code** — plugin marketplace
+- **GitHub Copilot** — `copilot plugin install`
+- **Gemini CLI** — `gemini extensions install`
+- **Amazon Kiro** — Powers panel
+- **Cursor** — Cursor Directory
+- **Any agent** — `npx skills add` for skill files, `npx @tagline/mcp` for the MCP server
 
 ---
 
 ## How It Works
 
 <p align="center">
-  <img src="./docs/architecture.png" alt="Tagline architecture diagram" />
+  <img src="./docs/architecture.svg" alt="Tagline architecture diagram" />
 </p>
 
 **1. Inject.** The bundler plugin parses each source file, injects HMR-stable `data-ds` IDs via xxhash64, and records each mapping in `.tagline/manifest.jsonl`.
@@ -417,6 +378,8 @@ See the [`@tagline/mcp` README](./packages/tagline-mcp/README.md) for detailed t
 ---
 
 ## Packages
+
+> All packages are workspace-only for now — none are published to npm.
 
 | Package                    | Description                                                                         |
 | -------------------------- | ----------------------------------------------------------------------------------- |

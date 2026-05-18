@@ -2,11 +2,9 @@
 
 AST injection of stable element IDs and bundler plugins for Tagline.
 
-## Install
+## Status
 
-```bash
-npm install -D @tagline/transform
-```
+Not yet published to npm. To use this package, clone the [Tagline monorepo](https://github.com/wmagev/tagline), run `pnpm install && pnpm build:all`, and link the built `dist/packages/` output into your app via a workspace or `file:` dependency.
 
 > **Note:** You probably want a framework adapter instead (`@tagline/react`, `@tagline/vue`, `@tagline/next`, `@tagline/nuxt`). Those packages wrap this one and handle framework-specific wiring automatically.
 
@@ -158,7 +156,7 @@ Returns the relay host and port detected during loader initialization. Available
 
 ## Links
 
-Part of [Tagline](https://github.com/patchorbit/tagline).
+Part of [Tagline](https://github.com/wmagev/tagline).
 
 ## License
 
